@@ -10,6 +10,9 @@ import { TypingSubtitle } from "../hero/typing-subtitle";
 import { Icon } from "../icon";
 import { ResumeMenu } from "../resume-menu";
 
+/** No celular a cena fica atrás do texto: os cartões viram vidro escuro para o personagem aparecer por trás. */
+const mobileGlass = "max-lg:bg-surface-container-lowest/55 max-lg:backdrop-blur-[2px]";
+
 const ctaBase =
   "flex items-center gap-2 border-2 border-surface-container-lowest px-space-md py-space-sm text-label-lg tracking-wider uppercase transition-none active:translate-y-1";
 
@@ -27,7 +30,7 @@ export function HeroSection({ hero, resume }: Pick<Content, "hero" | "resume">) 
           pageGutter,
         )}
       >
-        <div className="flex items-center gap-space-sm border border-outline-variant bg-surface-container-lowest/80 px-space-sm py-1 voxel-slot-inset">
+        <div className={cx("flex items-center gap-space-sm border border-outline-variant bg-surface-container-lowest/80 px-space-sm py-1 voxel-slot-inset", mobileGlass)}>
           <span className="size-2 animate-pulse bg-primary" />
           <span className="font-bold text-on-surface-variant">{hero.spawnCoords}</span>
         </div>
@@ -42,11 +45,11 @@ export function HeroSection({ hero, resume }: Pick<Content, "hero" | "resume">) 
       >
         <div className="flex flex-col gap-space-md lg:col-span-7">
           <div className="flex flex-wrap items-center gap-space-sm">
-            <div className="inline-flex items-center gap-space-xs border border-primary/40 bg-surface-container-high px-space-sm py-1 text-primary-fixed voxel-slot-inset">
+            <div className={cx("inline-flex items-center gap-space-xs border border-primary/40 bg-surface-container-high px-space-sm py-1 text-primary-fixed voxel-slot-inset", mobileGlass)}>
               <Icon name="terminal" className="text-[16px] text-primary" />
               <span className="text-label-md font-bold tracking-wider uppercase">{hero.playerChip}</span>
             </div>
-            <div className="inline-flex items-center gap-space-xs border border-primary bg-surface-container-high px-space-sm py-1 text-primary voxel-slot-inset">
+            <div className={cx("inline-flex items-center gap-space-xs border border-primary bg-surface-container-high px-space-sm py-1 text-primary voxel-slot-inset", mobileGlass)}>
               <span aria-hidden className="relative flex size-2">
                 <span className="absolute inline-flex size-full animate-ping bg-primary opacity-75" />
                 <span className="relative inline-flex size-2 bg-primary" />
@@ -58,7 +61,7 @@ export function HeroSection({ hero, resume }: Pick<Content, "hero" | "resume">) 
           {/* No celular o cartucho fica abaixo da dobra: esta faixa avisa do jogo logo de cara. */}
           <a
             href={hero.game.href}
-            className="flex items-center gap-space-sm border-2 border-surface-container-lowest bg-surface-container-low p-space-sm motion-safe:animate-cartridge-glow lg:hidden"
+            className={cx("flex items-center gap-space-sm border-2 border-surface-container-lowest bg-surface-container-low p-space-sm motion-safe:animate-cartridge-glow lg:hidden", mobileGlass)}
           >
             <span className="flex size-10 shrink-0 items-center justify-center bg-primary text-on-primary voxel-btn-bevel">
               <Icon name="play_arrow" className="text-[26px]" />
@@ -79,7 +82,7 @@ export function HeroSection({ hero, resume }: Pick<Content, "hero" | "resume">) 
             <TypingSubtitle phrases={hero.typingPhrases} />
           </div>
 
-          <div className="max-w-2xl border-2 border-surface-container-highest bg-surface-container-high p-space-md voxel-slot-inset">
+          <div className={cx("max-w-2xl border-2 border-surface-container-highest bg-surface-container-high p-space-md voxel-slot-inset", mobileGlass)}>
             <p className="text-body-lg leading-relaxed text-on-surface-variant">{hero.bio}</p>
           </div>
 

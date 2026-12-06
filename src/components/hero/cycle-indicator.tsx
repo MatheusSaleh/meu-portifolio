@@ -17,7 +17,7 @@ export function CycleIndicator({ label, ariaLabel, phases }: CycleIndicatorProps
     <div
       role="status"
       aria-label={ariaLabel}
-      className="flex items-center gap-1.5 border-2 border-surface-container-lowest bg-surface-container px-space-sm py-1.5 text-on-surface uppercase voxel-btn-bevel"
+      className="flex items-center gap-1.5 border-2 border-surface-container-lowest bg-surface-container px-space-sm py-1.5 text-on-surface uppercase voxel-btn-bevel max-lg:bg-surface-container-lowest/55 max-lg:backdrop-blur-[2px]"
     >
       <Icon name={style?.icon ?? "schedule"} className={cx("text-[14px]", style?.accent ?? "text-outline")} />
       <span className="text-label-sm">

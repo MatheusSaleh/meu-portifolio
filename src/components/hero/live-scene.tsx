@@ -222,7 +222,7 @@ export function LiveScene({ scene, href }: { scene: Content["hero"]["game"]["sce
   return (
     <div
       ref={box}
-      className="relative h-[min(100vw,62vh)] w-full shrink-0 overflow-hidden landscape:h-[min(56vw,85vh)] lg:absolute lg:inset-0 lg:h-auto lg:landscape:h-auto"
+      className="absolute inset-0 overflow-hidden"
     >
       <div aria-hidden className="pointer-events-none absolute inset-0">
         {phase && (
@@ -248,14 +248,15 @@ export function LiveScene({ scene, href }: { scene: Content["hero"]["game"]["sce
             )}
           />
         )}
-        {/* Desktop: escurece à esquerda (texto) e embaixo. Celular: o quadro se funde no fundo embaixo. */}
+        {/* Celular: a cena fica atrás do texto, escurecida por inteiro. Desktop: escurece à esquerda (texto) e embaixo. */}
+        <div className="absolute inset-0 bg-surface-container-lowest/35 lg:hidden" />
         <div className="absolute inset-0 hidden bg-linear-to-r from-surface-container-lowest/90 via-surface-container-lowest/45 via-40% to-transparent to-60% lg:block" />
         <div className="absolute inset-x-0 bottom-0 h-24 bg-linear-to-t from-surface-container-lowest to-transparent lg:h-40 lg:from-surface-container-lowest/80" />
       </div>
 
       <a
         href={href}
-        className="absolute bottom-4 left-4 z-10 flex max-w-[calc(100%-2rem)] items-center gap-space-xs border-2 border-surface-container-lowest bg-surface-container-lowest/85 px-space-sm py-1.5 text-label-sm tracking-widest text-on-surface uppercase backdrop-blur-sm voxel-slot-inset hover:text-primary lg:right-8 lg:bottom-16 lg:left-auto"
+        className="absolute bottom-16 left-4 z-10 flex max-w-[calc(100%-2rem)] items-center gap-space-xs border-2 border-surface-container-lowest bg-surface-container-lowest/85 px-space-sm py-1.5 text-label-sm tracking-widest text-on-surface uppercase backdrop-blur-sm voxel-slot-inset hover:text-primary lg:right-8 lg:bottom-16 lg:left-auto"
       >
         <span aria-hidden className="relative flex size-2 shrink-0">
           {live && <span className="absolute inline-flex size-full animate-ping bg-error opacity-75" />}
