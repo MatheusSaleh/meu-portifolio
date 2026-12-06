@@ -1,16 +1,36 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import type { Content } from "@/content/types";
 import { cx } from "@/lib/cx";
 import { Icon } from "./icon";
+
+/** Base da área visível do elemento: o ancestral mais próximo que corta o conteúdo (overflow diferente de visible). */
+function clipBottom(element: HTMLElement) {
+  for (let node = element.parentElement; node; node = node.parentElement) {
+    const { overflowY } = getComputedStyle(node);
+    if (overflowY !== "visible") return node.getBoundingClientRect().bottom;
+  }
+  return Number.POSITIVE_INFINITY;
+}
 
 /** Botão "Baixar currículo" que abre um menu com uma versão por tipo de vaga (Full Stack, Backend, Frontend). */
 export function ResumeMenu({ resume, className }: { resume: Content["resume"]; className: string }) {
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
+  const menu = useRef<HTMLDivElement>(null);
+  const [openUp, setOpenUp] = useState(false);
   const menuId = useId();
+
+  // No celular o botão fica perto da base do Spawn, que corta o que passa da borda: sem espaço embaixo, o menu abre para cima.
+  useLayoutEffect(() => {
+    if (!open || !root.current || !menu.current) return;
+    const rect = root.current.getBoundingClientRect();
+    const needed = menu.current.offsetHeight + 8;
+    const below = clipBottom(root.current) - rect.bottom;
+    setOpenUp(below < needed && rect.top > below);
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
@@ -49,8 +69,12 @@ export function ResumeMenu({ resume, className }: { resume: Content["resume"]; c
 
       {open && (
         <div
+          ref={menu}
           id={menuId}
-          className="absolute top-full left-0 z-50 mt-1 w-72 max-w-[calc(100vw-2rem)] border-2 border-outline-variant bg-surface-container-high p-1 shadow-[0_12px_24px_rgb(0_0_0/0.5)] voxel-slot-inset"
+          className={cx(
+            "absolute left-0 z-50 w-72 max-w-[calc(100vw-2rem)] border-2 border-outline-variant bg-surface-container-high p-1 shadow-[0_12px_24px_rgb(0_0_0/0.5)] voxel-slot-inset",
+            openUp ? "bottom-full mb-1" : "top-full mt-1",
+          )}
         >
           <p className="px-space-sm pt-1 pb-2 text-label-sm tracking-wider text-outline uppercase">{resume.menuLabel}</p>
           <ul className="flex flex-col gap-1">
