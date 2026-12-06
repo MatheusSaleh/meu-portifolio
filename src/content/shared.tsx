@@ -65,6 +65,7 @@ export const repos = {
   funeralBack: "https://github.com/GabriellSouzaa/Projeto-Funeraria-Back",
   milcodePython: "https://github.com/MatheusSaleh/AnalisadorSintaticoPython",
   milcodeJava: "https://github.com/MatheusSaleh/AnalisadorLexicoMilCode",
+  reforma360: "https://github.com/MatheusSaleh/reforma360",
 };
 
 /* ------------------------------------------------------------------ */
@@ -137,6 +138,7 @@ export const projectStyles = {
   },
   milcode: { number: "#08", icon: "terminal", categories: ["crafting"], ...rare },
   supremo: { number: "#09", icon: "sports_esports", categories: ["crafting"], ...rare },
+  reforma360: { number: "#10", icon: "calculate", categories: ["backend"], ...rare },
 } satisfies Record<string, ProjectStyle>;
 
 export const journeyStyles = {

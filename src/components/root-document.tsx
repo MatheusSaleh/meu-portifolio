@@ -23,6 +23,8 @@ const inter = Inter({
 
 // Ícones usados no site. O Google Fonts entrega só esses glifos (a lista precisa estar em ordem alfabética).
 const MATERIAL_SYMBOLS = [
+  "admin_panel_settings",
+  "api",
   "arrow_back",
   "arrow_forward",
   "arrow_outward",
@@ -34,6 +36,7 @@ const MATERIAL_SYMBOLS = [
   "bolt",
   "bug_report",
   "build",
+  "calculate",
   "chevron_left",
   "chevron_right",
   "close",
@@ -83,6 +86,7 @@ const MATERIAL_SYMBOLS = [
   "play_arrow",
   "power_settings_new",
   "psychology",
+  "receipt_long",
   "replay",
   "restart_alt",
   "rocket_launch",

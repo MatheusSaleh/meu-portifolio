@@ -4,6 +4,7 @@ import { bancoDeSangue } from "@/content/case-studies/banco-de-sangue";
 import { cryptoWallet } from "@/content/case-studies/crypto-wallet";
 import { funeraria } from "@/content/case-studies/funeraria";
 import { pedidosGrpc } from "@/content/case-studies/pedidos-grpc";
+import { reforma360 } from "@/content/case-studies/reforma360";
 import { tgOps } from "@/content/case-studies/tg-ops";
 import { siteUrl } from "@/content/shared";
 import { supremoMotorista } from "@/content/supremo-motorista";
@@ -18,6 +19,7 @@ const pages: Array<[string, string, number]> = [
   [cryptoWallet.pt.href, cryptoWallet.en.href, 0.7],
   [autolab.pt.href, autolab.en.href, 0.7],
   [funeraria.pt.href, funeraria.en.href, 0.7],
+  [reforma360.pt.href, reforma360.en.href, 0.7],
   [supremoMotorista.pt.href, supremoMotorista.en.href, 0.7],
 ];
 
