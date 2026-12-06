@@ -31,6 +31,7 @@ import { resumes } from "./resume";
 import { bancoDeSangue, bancoDeSangueRepo } from "./case-studies/banco-de-sangue";
 import { cryptoWallet, cryptoWalletLive } from "./case-studies/crypto-wallet";
 import { pedidosGrpc, pedidosGrpcLive } from "./case-studies/pedidos-grpc";
+import { reforma360 } from "./case-studies/reforma360";
 import { supremoMotorista, supremoMotoristaRepo } from "./supremo-motorista";
 import type { Achievement, Content, GithubStats, MilCodeStrings } from "./types";
 
@@ -782,6 +783,38 @@ export function buildPt(stats: GithubStats): Content {
             links: [{ label: "Código", href: supremoMotoristaRepo }],
           },
           caseStudy: { href: supremoMotorista.pt.href, label: "Jogar no navegador" },
+        },
+        {
+          id: "reforma360",
+          ...projectStyles.reforma360,
+          name: "Reforma360",
+          caption: "Laravel · Reforma Tributária",
+          summary:
+            "Simulador de CBS, IBS e Imposto Seletivo sobre a calculadora oficial da Receita, com simulação do catálogo em lote, transição 2026–2033 e API pública.",
+          footer: "LARAVEL + FILAS",
+          rarity: "RARO",
+          details: {
+            title: "Reforma360 — Simulador da Reforma Tributária",
+            rarity: "Raridade: Raro",
+            description: (
+              <>
+                <p>
+                  Simulador da Reforma Tributária do Consumo (LC 214/2025) para pequenas empresas e contadores. Cadastra
+                  ou importa o catálogo (CSV, XLSX e XML de NF-e, NFC-e e NFS-e), simula CBS, IBS e Imposto Seletivo,
+                  mostra a transição de 2026 a 2033 e compara o Simples Nacional com o regime regular.
+                </p>
+                <p>
+                  <strong className="font-bold text-on-surface">Por dentro:</strong> Laravel 13 com filas no Horizon,
+                  progresso ao vivo pelo Reverb, API com Sanctum e Scribe e painel Filament. O cálculo fica com as
+                  calculadoras open source da Receita, rodando sem fork numa rede interna do Docker. São 358 testes
+                  com Pest, Larastan nível 8 e CI no GitHub Actions.
+                </p>
+              </>
+            ),
+            techs: ["PHP", "Laravel", "MySQL", "Redis", "Horizon", "Reverb", "Filament", "Docker", "Pest"],
+            links: [{ label: "Código no GitHub", href: repos.reforma360 }],
+          },
+          caseStudy: { href: reforma360.pt.href, label: "Ver prints e detalhes", cover: reforma360.pt.cover },
         },
       ],
     },

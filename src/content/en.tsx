@@ -29,6 +29,7 @@ import { resumes } from "./resume";
 import { bancoDeSangue, bancoDeSangueRepo } from "./case-studies/banco-de-sangue";
 import { cryptoWallet, cryptoWalletLive } from "./case-studies/crypto-wallet";
 import { pedidosGrpc, pedidosGrpcLive } from "./case-studies/pedidos-grpc";
+import { reforma360 } from "./case-studies/reforma360";
 import { supremoMotorista, supremoMotoristaRepo } from "./supremo-motorista";
 import type { Achievement, Content, GithubStats, MilCodeStrings } from "./types";
 
@@ -780,6 +781,39 @@ export function buildEn(stats: GithubStats): Content {
             links: [{ label: "Code", href: supremoMotoristaRepo }],
           },
           caseStudy: { href: supremoMotorista.en.href, label: "Play in the browser" },
+        },
+        {
+          id: "reforma360",
+          ...projectStyles.reforma360,
+          name: "Reforma360",
+          caption: "Laravel · Tax Reform",
+          summary:
+            "A CBS, IBS and Selective Tax simulator built on the Federal Revenue's official calculator, with batch catalog simulation, the 2026–2033 transition and a public API.",
+          footer: "LARAVEL + QUEUES",
+          rarity: "RARE",
+          details: {
+            title: "Reforma360 — Tax Reform Simulator",
+            rarity: "Rarity: Rare",
+            description: (
+              <>
+                <p>
+                  A simulator of Brazil&apos;s consumption tax reform (LC 214/2025) for small businesses and
+                  accountants. It builds or imports the catalog (CSV, XLSX and NF-e, NFC-e and NFS-e XML), simulates
+                  CBS, IBS and the Selective Tax, shows the 2026 to 2033 transition and compares Simples Nacional with
+                  the standard regime.
+                </p>
+                <p>
+                  <strong className="font-bold text-on-surface">Under the hood:</strong> Laravel 13 with Horizon
+                  queues, live progress through Reverb, an API with Sanctum and Scribe and a Filament panel. The math
+                  comes from the Federal Revenue&apos;s open source calculators, running unforked on an internal Docker
+                  network. 358 Pest tests, Larastan level 8 and CI on GitHub Actions.
+                </p>
+              </>
+            ),
+            techs: ["PHP", "Laravel", "MySQL", "Redis", "Horizon", "Reverb", "Filament", "Docker", "Pest"],
+            links: [{ label: "Code on GitHub", href: repos.reforma360 }],
+          },
+          caseStudy: { href: reforma360.en.href, label: "Screenshots and details", cover: reforma360.en.cover },
         },
       ],
     },
